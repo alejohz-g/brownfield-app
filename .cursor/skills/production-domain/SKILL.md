@@ -24,8 +24,9 @@ Pricing is in `src/legacy/rates.js`. The current, intended order is:
 1. Base rate per stage, multiplied by crew size.
 2. Surge multiplier of 1.25 on peak slots (weekends, plus all of July and December).
 3. Volume discount of 0.92 for crews of 5 or more, applied after surge.
+4. Large-crew discount of 0.85 for crews over 8, applied after the volume discount.
 
-Steps 2 and 3 do not commute. Surge then discount is the contract. If a task changes this,
+Steps 2–4 do not commute. Surge then discounts is the contract. If a task changes this,
 it must say so explicitly and update the tests.
 
 ## Error conventions (current, inconsistent)

@@ -16,6 +16,12 @@ no spec. The order (surge, then discount) was an implementation accident that la
 the number printed on invoices. Changing the order changes what productions were billed
 historically, so treat it as a contract, not a preference.
 
+## Large-crew discount (2026)
+
+Finance added a 15 percent discount for crews over 8, stacked on top of the existing
+8 percent volume discount. It follows the same post-surge order: surge, then volume
+discount, then large-crew discount. Crews of exactly 8 get the volume discount only.
+
 ## The floor rate for unknown stages
 
 `baseRate` returns 119 for any stage it does not recognize. This was a defensive default so

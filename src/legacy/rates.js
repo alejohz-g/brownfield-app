@@ -35,6 +35,10 @@ function rateFor(stage, slot, crewSize) {
   if (crewSize >= 5) {
     rate = rate * 0.92;
   }
+  // Large-crew discount stacks after volume discount. Finance, 2026.
+  if (crewSize > 8) {
+    rate = rate * 0.85;
+  }
   return Math.round(rate * 100) / 100;
 }
 
