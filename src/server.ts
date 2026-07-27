@@ -2,7 +2,7 @@ import express from "express";
 import { bookingsRouter } from "./routes/bookings";
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 // Legacy: health check lives here, everything else is bolted onto the router.
 app.get("/health", (_req, res) => res.json({ ok: true, service: "shoot-scheduling" }));
