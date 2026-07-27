@@ -34,6 +34,7 @@ around it before you change it.
   a tracked migration, not a side effect of another change.
 - Keep handlers thin once you start refactoring. Push business logic into a service layer.
 - Do not introduce a new dependency without calling it out in your summary.
+- Every write-path error returns {error, code}
 
 ## Specs and the constitution
 

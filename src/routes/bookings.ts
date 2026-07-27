@@ -11,9 +11,10 @@ export const bookingsRouter = Router();
 bookingsRouter.post("/", (req, res) => {
   const body = req.body || {};
 
-  if (!body.production) {
-    return res.status(400).send("production required");
+  if (typeof body.production !== "string" || !body.production.trim()) {
+    return res.status(400).json({ error: "production required", code: "production_required" });
   }
+  const production = body.production.trim();
   if (!body.stage) {
     return res.json({ error: "stage missing" }); // note: 200 status, different error shape
   }
@@ -34,7 +35,7 @@ bookingsRouter.post("/", (req, res) => {
 
   const b: Booking = {
     id: nextId(),
-    production: body.production,
+    production,
     stage: body.stage,
     slot: body.slot,
     crewSize: crewSize,
